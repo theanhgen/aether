@@ -159,12 +159,13 @@ function plateHTML(Wpx) {
 
 // ---- cargo hold: goods paid from the reserve, not trips — a plain receipt ----
 function cargoReceipt() {
-  const list = (typeof CARGO !== "undefined" ? CARGO : []).slice().sort((a, b) => parseDay(b.date) - parseDay(a.date));
+  const list = (typeof CARGO !== "undefined" ? CARGO : []).slice().sort((a, b) => tripStart(b.date) - tripStart(a.date));
   if (!list.length) return '<div class="chart-desc">— hold empty —</div>';
   return receiptHTML(["date", "item", "amount AU"],
     list.map(c => [c.date, _esc(c.name), "−" + cz2(c.total ?? 0)]),
     [["total", "−" + cz2(totalCargo()) + " AU", "net"],
-     ["per unit", cz2(list.reduce((s, c) => s + (c.per ?? 0), 0)) + " AU"]]);
+     ...(list.every(c => typeof c.per === "number")
+       ? [["per unit", cz2(list.reduce((s, c) => s + c.per, 0)) + " AU"]] : [])]);
 }
 
 // ---- burn: one tall panel per trip, polar (radar) plot in hairlines ----
