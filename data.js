@@ -127,12 +127,6 @@ const LOG = [
     ]
   },
   {
-    name: "Cargo", dates: "12 Jul 2026", total: 3800.62, per: 1900.31, days: 1,
-    items: [
-      { date: "12 Jul 2026", category: "aux", amount: 3800.62 }
-    ]
-  },
-  {
     name: "Altair", dates: "10 – 12 Jul 2026", total: 14093.73, per: 7046.87, days: 3,
     items: [
       { date: "11 Jul 2026", category: "berth",  amount: 1570.57 },
@@ -144,6 +138,13 @@ const LOG = [
       { date: "11 Jul 2026", category: "survey", amount:  558.92 }
     ]
   }
+];
+
+// CARGO HOLD — goods paid from the reserve that are not trips: no dates span, no
+// per-day burn, no polar profile. Shown in their own list on the manifest; they still
+// count in "discharged to date". per = what each unit's share was.
+const CARGO = [
+  { name: "Cargo", date: "12 Jul 2026", total: 3800.62, per: 1900.31 }   // goods, split out of the trip log
 ];
 
 // ---- derived (shared) ----

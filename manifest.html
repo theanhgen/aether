@@ -46,6 +46,11 @@
     <div id="log"></div>
   </section>
 
+  <section>
+    <h2><span class="mk" aria-hidden="true"></span>cargo hold</h2>
+    <div id="cargo"></div>
+  </section>
+
   <a class="navlink" href="index.html" style="margin-top:20px">← core charge</a>
 
   <footer>AETHER · read-only node · resync → each cycle</footer>
@@ -75,6 +80,8 @@ function drawPlate() {
   if (sv) logEl.innerHTML = plateHTML(sv.getBoundingClientRect().width);
 }
 drawPlate();
+// cargo hold — goods, not trips
+document.getElementById("cargo").innerHTML = cargoReceipt();
 let logW = logEl.clientWidth;
 new ResizeObserver(() => { if (Math.abs(logEl.clientWidth - logW) > 2) { logW = logEl.clientWidth; drawPlate(); } }).observe(logEl);
 </script>

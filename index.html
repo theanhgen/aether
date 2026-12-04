@@ -57,7 +57,7 @@ function drawRings() {
     { label: "discharged to date", amount: totalDischarged() },
     { label: "core charge", amount: liveNow() },
     rings.clientWidth
-  ) + '<figcaption>radius by amount · ' + LOG.length + ' burns</figcaption>';
+  ) + '<figcaption>radius by amount · ' + LOG.length + ' burns · ' + CARGO.length + ' cargo</figcaption>';
 }
 drawRings();
 let ringsW = rings.clientWidth;

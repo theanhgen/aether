@@ -20,7 +20,10 @@ function tripsChrono() {
     .sort((a, b) => a.start - b.start)
     .map((t, i) => ({ ...t, no: String(i + 1).padStart(2, "0"), slug: t.name.toLowerCase() }));
 }
-const totalDischarged = () => LOG.reduce((s, t) => s + (t.total ?? 0), 0);
+const totalBurned = () => LOG.reduce((s, t) => s + (t.total ?? 0), 0);
+const totalCargo = () => (typeof CARGO !== "undefined" ? CARGO : []).reduce((s, c) => s + (c.total ?? 0), 0);
+// everything the reserve has paid out: trips + goods
+const totalDischarged = () => totalBurned() + totalCargo();
 const perUnitDay = t => t.days ? (t.per ?? 0) / t.days : null;
 const _esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -147,11 +150,21 @@ function plateHTML(Wpx) {
     + `<td class="l"><a href="burn.html#${p.t.slug}">${_esc(p.t.name)}${p.t.pending ? ' <span class="tag">pending</span>' : ""}</a></td>`
     + `<td class="l opt">${_esc(p.t.dates.replace(/ 20\d\d$/, ""))}</td>`
     + `<td>${cz2(p.t.total ?? 0)}</td><td>${perUnitDay(p.t) == null ? "—" : cz2(perUnitDay(p.t))}</td></tr>`).join("");
-  const sum = totalDischarged();
+  const sum = totalBurned();
   const table = `<table class="pt"><thead><tr><th class="l">no</th><th></th><th class="l">burn</th><th class="l opt">dates</th><th>total AU</th><th>AU/unit·day</th></tr></thead>
     <tbody>${rows}<tr class="sum"><td class="l" colspan="2">∑</td><td class="l">${trips.length} burns</td><td class="opt"></td><td>${cz2(sum)}</td><td></td></tr></tbody></table>`;
   return `<div class="plate"><div class="plate-head"><span>discharge log</span><span>${trips.length} burns · ${cz2(sum)} AU</span></div>
     <div class="plate-body">${svg}<div>${table}<div class="plate-foot">select a burn → polar profile</div></div></div></div>`;
+}
+
+// ---- cargo hold: goods paid from the reserve, not trips — a plain receipt ----
+function cargoReceipt() {
+  const list = (typeof CARGO !== "undefined" ? CARGO : []).slice().sort((a, b) => parseDay(b.date) - parseDay(a.date));
+  if (!list.length) return '<div class="chart-desc">— hold empty —</div>';
+  return receiptHTML(["date", "item", "amount AU"],
+    list.map(c => [c.date, _esc(c.name), "−" + cz2(c.total ?? 0)]),
+    [["total", "−" + cz2(totalCargo()) + " AU", "net"],
+     ["per unit", cz2(list.reduce((s, c) => s + (c.per ?? 0), 0)) + " AU"]]);
 }
 
 // ---- burn: one tall panel per trip, polar (radar) plot in hairlines ----
