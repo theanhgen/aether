@@ -2,9 +2,8 @@
 
 // Confirmed balance + when it was read off the app. Page estimates "now" from drift.
 const ANCHOR = {
-  balance: 34453.63,   // DERIVED, not an app reading: 23 Nov reading 30 429,94 + 27 Nov top-up
-                       // 2 500 + interest, then +1 500 insurer contribution (3 Dec 16:22)
-  atISO: "2026-12-03T16:22:21+01:00"
+  balance: 45076.51,   // verified 4 Dec 22:00 — app reading after the 10 620 Friday top-up
+  atISO: "2026-12-04T22:00:00+01:00"
 };
 const RATE = 0.0275;       // 2.75 % p.a. net
 // Weekly influx is DATED, not a single constant: the Friday amount changed on
@@ -92,7 +91,8 @@ const BALANCE = [
   { d: "2026-09-09", v: 25021.46 },   // RECONSTRUCTED: anchor + 4 × 2 000 + 29 d drift; user read "~25k" off the app
   { d: "2026-09-17", v: 17605.46 },   // after the Vega discharge — real reading, 20:32
   { d: "2026-11-23", v: 30429.94 },   // real reading, 21:37, after the −12 326,99 reimbursement
-  { d: "2026-12-03", v: 34453.63 }    // RECONSTRUCTED: 23 Nov + 2 500 top-up + drift, then +1 500 influx
+  { d: "2026-12-03", v: 34453.63 },   // RECONSTRUCTED: 23 Nov + 2 500 top-up + drift, then +1 500 influx
+  { d: "2026-12-04", v: 45076.51 }    // real reading, 22:00, after the +10 620 top-up
 ];
 
 // DISCHARGE LOG — trips paid from the reserve; the amount is what the reserve
