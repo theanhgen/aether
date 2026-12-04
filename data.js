@@ -2,8 +2,9 @@
 
 // Confirmed balance + when it was read off the app. Page estimates "now" from drift.
 const ANCHOR = {
-  balance: 30429.94,   // verified 23 Nov 21:37 — app reading after the reimbursement
-  atISO: "2026-11-23T21:37:00+01:00"
+  balance: 34453.63,   // DERIVED, not an app reading: 23 Nov reading 30 429,94 + 27 Nov top-up
+                       // 2 500 + interest, then +1 500 insurer contribution (3 Dec 16:22)
+  atISO: "2026-12-03T16:22:21+01:00"
 };
 const RATE = 0.0275;       // 2.75 % p.a. net
 // Weekly influx is DATED, not a single constant: the Friday amount changed on
@@ -42,6 +43,7 @@ const WINDOW_DAYS = 90;    // balance chart: rolling window length
 // negative = efflux (out). Routine weekly top-ups between are omitted (they're
 // summarised by the influx stat); daily interest is the drift stat.
 const FLUX = [
+  { date: "03 Dec 2026", amount:  1500 },      // insurer contribution returned to the reserve
   { date: "23 Nov 2026", amount: -12326.99 },  // shared costs reimbursed (one transfer)
   { date: "17 Sep 2026", amount: -9431.24 },   // Vega — discharged in full (2 reimbursements)
   { date: "11 Sep 2026", amount:  2000 },      // weekly top-up (2 × 1 000)
@@ -89,7 +91,8 @@ const BALANCE = [
   { d: "2026-08-11", v: 16975.79 },   // +2 000 top-up + drift — verified reading
   { d: "2026-09-09", v: 25021.46 },   // RECONSTRUCTED: anchor + 4 × 2 000 + 29 d drift; user read "~25k" off the app
   { d: "2026-09-17", v: 17605.46 },   // after the Vega discharge — real reading, 20:32
-  { d: "2026-11-23", v: 30429.94 }    // real reading, 21:37, after the −12 326,99 reimbursement
+  { d: "2026-11-23", v: 30429.94 },   // real reading, 21:37, after the −12 326,99 reimbursement
+  { d: "2026-12-03", v: 34453.63 }    // RECONSTRUCTED: 23 Nov + 2 500 top-up + drift, then +1 500 influx
 ];
 
 // DISCHARGE LOG — trips paid from the reserve; the amount is what the reserve
